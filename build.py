@@ -47,7 +47,7 @@ def research_interests(profile, papers):
 
 def publication(paper, name):
     authors = ", ".join(f"<strong>{escape(a)}</strong>" if a == name else escape(a) for a in paper["authors"])
-    buttons = " ".join(link(paper[key], label, "btn") for key, label in [("pdf", "PDF"), ("arxiv", "arXiv"), ("code", "Code"), ("page", "Project Page"), ("bibtex", "BibTeX")] if paper.get(key))
+    buttons = " ".join(link(paper[key], label, "btn") for key, label in [("pdf", "PDF"), ("code", "Code"), ("page", "Project Page"), ("bibtex", "BibTeX")] if paper.get(key))
     if paper.get("notes"):
         buttons += f' <span class="pub-note">{escape(paper["notes"])}</span>'
     title = escape(paper["title"])
